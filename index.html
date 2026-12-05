@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amine Khalil</title>
+<meta name="description" content="Mohamed Amine Khalil, student at École Polytechnique working on reinforcement learning and LLMs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d2bd8'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='white' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research portfolio read by recruiters and researchers
+   IDEA a well-set journal article: title block, abstract, figures with captions, references
+   PICTURE each project carries its real figure (flying drone, PPO curve, pass@k bars)
+   COLOUR white paper, near-black ink, ultramarine for links and the one highlighted mark
+   TYPE Spectral for headings, Inter for text
+   LAYOUT one reading column; figures break out wider beside their text; stacks below 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d5a57,#a4a3b4);--line:light-dark(#e3e1dd,#262838);--soft:light-dark(#f4f4f8,#151728);--blue:light-dark(#1d2bd8,#8c96ff);--bar:light-dark(#c9cdf3,#33397a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.nav .me{font-family:Spectral,Georgia,serif;font-size:20px;font-weight:500;color:var(--ink);text-decoration:none}
+.nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-size:15px;border-radius:8px}
+.nav ul a:hover{background:var(--soft)}
+@media(max-width:520px){.nav .me{display:none}.nav .wrap{justify-content:center}}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Amine Khalil</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#book">Book</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(32px,5vw,64px);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;background:var(--soft)}
+.hero h1{font-size:clamp(38px,5.4vw,56px)}
+.hero .role{font-size:clamp(18px,2vw,21px);color:var(--mute);margin:10px 0 18px;font-family:Spectral,Georgia,serif}
+.hero p{max-width:62ch;margin:0 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;background:var(--bg)}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme=dark] .btn.main{color:#0d0e18}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.main{color:#0d0e18}}
+.btn svg{width:18px;height:18px;flex:none}
+.avail{display:inline-block;margin-top:4px;padding:6px 12px;border-radius:8px;background:var(--soft);font-size:15px}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr;justify-items:start}.hero img{width:150px}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <img src="assets/photo.jpg" alt="Portrait of Amine Khalil" width="480" height="480">
+    <div>
+      <h1>Mohamed Amine Khalil</h1>
+      <div class="role">Engineering student at École Polytechnique · Mathematics &amp; Computer Science</div>
+      <p>I work on reinforcement learning and large language models. At Inria I train small open models with RL to write test cases that expose bugs in competitive-programming solutions. On my own time I implement RL algorithms from scratch to understand what makes them work.</p>
+      <p>Before Polytechnique I ranked 1st nationally in the Moroccan baccalaureate and 6th in the 2025 École Polytechnique international admissions exam. I also co-wrote a free 189-page guide to the X–ENS oral exams.</p>
+      <span class="avail">Looking for a research or ML engineering internship · June–September 2027</span>
+      <div class="links">
+        <a class="btn main" href="files/Amine_Khalil_CV.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>CV (PDF)</a>
+        <a class="btn" href="https://github.com/amine-ml">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/amine-khalil">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+        <a class="btn" href="mailto:m.aminekhalilpro@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.sec{padding:clamp(40px,6vw,80px) 0;border-bottom:1px solid var(--line)}
+.sec>.wrap>h2{font-size:clamp(32px,4vw,42px);margin-bottom:8px}
+.lede{color:var(--mute);margin:0 0 clamp(28px,4vw,44px);max-width:62ch}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding:clamp(28px,4vw,40px) 0}
+.proj+.proj{border-top:1px solid var(--line)}
+.proj h3{font-size:clamp(26px,3vw,32px)}
+.meta{font-size:14.5px;color:var(--mute);margin:8px 0 16px}
+.proj p{margin:0 0 14px}
+.proj ul{margin:0 0 18px;padding-left:20px}
+.proj li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.tags li{font-size:13.5px;padding:3px 10px;border-radius:999px;background:var(--soft);margin:0}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+.frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.figs{display:grid;gap:22px}
+@media(max-width:760px){.proj{grid-template-columns:1fr}.proj .figs{order:-1}}
+</style>
+<section class="sec" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lede">Two reinforcement-learning projects: training an LLM to find bugs with a judge as reward, and teaching a simulated drone to fly through wind.</p>
+
+    <article class="proj">
+      <div>
+        <h3>Learning to Hack</h3>
+        <div class="meta">Team research project (PSC), École Polytechnique × Inria SODA · May 2026 – present<br>
+          Tutor: <a href="https://jill-jenn.net/">Jill-Jênn Vie</a> · Team: Amine Khalil, Ayoub Saoud, Baptiste Massin, Akram El Omrani, Anas Saada, Elouan Vivien</div>
+        <p>Can a small open model learn to break wrong programs? We fine-tune Qwen3.5-2B on a single 24 GB GPU to write test inputs that make wrong Codeforces C++ submissions fail, on graph and tree problems from CodeContests+. The same model is compared before and after fine-tuning on a frozen, held-out test set, and every choice is made on a separate validation set.</p>
+        <ul>
+          <li>Supervised fine-tuning on judge-confirmed hacks roughly doubles the share of hard bugs found (4.7% → 9.1%), mostly by teaching the model to write <em>valid</em> tests.</li>
+          <li>RL with the judge as reward (DAPO) raises it further, to 13.4%. In a larger 32-answer evaluation, the gain over SFT is +2.4 points (95% interval +0.2 to +4.7).</li>
+          <li>Training longer makes each test more reliable but narrows the model's answers, so it finds fewer distinct bugs.</li>
+          <li>Along the way we found that about 3% of CodeContests+ validators reject legal inputs.</li>
+        </ul>
+        <ul class="tags"><li>LLMs</li><li>RL (DAPO / GRPO)</li><li>LoRA</li><li>TRL</li><li>vLLM</li><li>Evaluation</li></ul>
+        <a href="https://github.com/amine-ml/learning-to-hack">Code and results on GitHub →</a>
+      </div>
+      <div class="figs">
+        <style>
+        .chart{border:1px solid var(--line);border-radius:12px;padding:20px 20px 16px}
+        .chart h4{font-family:Spectral,Georgia,serif;font-weight:500;font-size:19px;margin:0 0 4px;line-height:1.25}
+        .chart .sub{font-size:14px;color:var(--mute);margin:0 0 16px}
+        .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;margin-bottom:9px;font-size:14.5px}
+        .row .track{height:22px;background:var(--soft);border-radius:4px;overflow:hidden}
+        .row .fill{height:100%;background:var(--bar);border-radius:4px}
+        .row.best .fill{background:var(--blue)}
+        .row.best .name,.row.best .val{font-weight:600}
+        .row .val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+        </style>
+        <figure class="chart">
+          <h4>Fine-tuning nearly triples the share of hidden bugs the model finds</h4>
+          <p class="sub">Hard targets hacked by at least one of 8 answers (%), held-out test set</p>
+          <div id="bars"></div>
+          <figcaption>298 hard targets from 89 problems: wrong submissions that pass every official-style test. Base = Qwen3.5-2B with no fine-tuning; SFT and DAPO are trained on top of it in turn.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>Drone in the Wind</h3>
+        <div class="meta">Personal project · December 2026 – present · Work in progress</div>
+        <p>A 2D quadrotor has to hold its position while stochastic wind (steady wind, turbulence and random gusts) pushes it around. I implemented PPO from scratch, including generalized advantage estimation, the clipped objective and the bootstrapping of truncated episodes, then used the environment to ask questions beyond "does it learn?".</p>
+        <ul>
+          <li>My PPO matches the Stable-Baselines3 reference across 3 seeds.</li>
+          <li>A PPO policy trained on moderate wind beats a hand-tuned PID controller in moderate and strong wind (RMS distance to target 0.20 m vs 0.26 m in strong wind).</li>
+          <li>It breaks down in storm wind it never saw (65% crash rate). Its crashes are flips, while PID never flips but gets blown out of the arena.</li>
+          <li>Next: SAC, partial observability, domain randomization and training curricula.</li>
+        </ul>
+        <ul class="tags"><li>PPO from scratch</li><li>Gymnasium</li><li>PyTorch</li><li>Control</li></ul>
+        <a href="https://github.com/amine-ml/windy-drone-rl">Code and experiments on GitHub →</a>
+      </div>
+      <div class="figs">
+        <figure>
+          <div class="frame"><img src="assets/drone-strong-wind.gif" alt="Simulated drone holding its position on a red crosshair while wind streaks blow across the screen" width="720" height="720" loading="lazy"></div>
+          <figcaption>The PPO drone, trained on strong wind, holds the target (red crosshair) for a full 20-second episode. Streaks and the gauge show the wind.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="assets/ppo-vs-sb3.png" alt="Learning curves: my PPO and Stable-Baselines3 PPO reach the same episode return of about 1100 by 400k steps" width="795" height="555" loading="lazy"></div>
+          <figcaption>Episode return over training: my from-scratch PPO against Stable-Baselines3, 3 seeds each.</figcaption>
+        </figure>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.book{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.book img{width:100%;border-radius:6px;box-shadow:0 1px 2px rgb(0 0 0/.12),0 8px 24px rgb(0 0 0/.12)}
+.book h3{font-size:clamp(26px,3vw,32px)}
+.book p{margin:0 0 14px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px;margin:20px 0 24px;max-width:560px}
+.facts div{background:var(--soft);border-radius:10px;padding:12px 14px}
+.facts b{display:block;font-family:Spectral,Georgia,serif;font-size:28px;font-weight:500;line-height:1.1}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:640px){.book{grid-template-columns:1fr}.book img{width:200px}}
+</style>
+<section class="sec" id="book">
+  <div class="wrap">
+    <h2>Book</h2>
+    <p class="lede">A free preparation guide for the entrance oral exams of École Polytechnique and the Écoles normales supérieures.</p>
+    <div class="book">
+      <a href="files/Retour_sur_les_oraux_X-ENS_2025.pdf"><img src="assets/book-cover.jpg" alt="Cover of Retour sur les oraux X-ENS, filière MP 2025" width="420" height="594"></a>
+      <div>
+        <h3>Retour sur les oraux X–ENS, filière MP 2025</h3>
+        <div class="meta">Co-author (physics) with Akram El Omrani, Adam Bennaceur and Yassine Kamal · August 2025 · In French</div>
+        <p>The guide collects exercises from the 2025 X and ENS admission orals, written up by students who took them. Many come with the candidate's own account of how the oral went, and most come with full worked solutions. I wrote the physics part with Akram El Omrani.</p>
+        <p>It continues the editions of 2022, 2023 and 2024, with contributions from 23 students. We published it for free under a Creative Commons licence (CC BY-NC-SA 4.0).</p>
+        <div class="facts">
+          <div><b>189</b><span>pages</span></div>
+          <div><b>27</b><span>authors and contributors</span></div>
+          <div><b>Free</b><span>CC BY-NC-SA 4.0</span></div>
+        </div>
+        <a class="btn main" href="files/Retour_sur_les_oraux_X-ENS_2025.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download the book (PDF, 10 MB)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.cv h3{font-size:24px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cv h3:not(:first-child){margin-top:36px}
+.item{margin-bottom:18px}
+.item .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.item .when{font-weight:400;color:var(--mute);font-size:14.5px;white-space:nowrap}
+.item .sub{color:var(--mute);font-size:15px}
+.item p{margin:4px 0 0;font-size:15.5px}
+.skills{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 14px;font-size:15.5px;margin:0}
+.skills dt{color:var(--mute)}
+.skills dd{margin:0}
+@media(max-width:760px){.cv{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="cv">
+  <div class="wrap">
+    <h2>CV</h2>
+    <p class="lede">The short version. The full CV is <a href="files/Amine_Khalil_CV.pdf">here as a PDF</a>.</p>
+    <div class="cv">
+      <div>
+        <h3>Education</h3>
+        <div class="item">
+          <div class="top">École Polytechnique <span class="when">2025 – 2028</span></div>
+          <div class="sub">Engineering cycle, Mathematics &amp; Computer Science · GPA 4.11 / 4.3</div>
+          <p>Coursework: algorithms, machine learning, statistics, stochastic processes, optimization and control, 3D computer graphics.</p>
+        </div>
+
+        <h3>Experience</h3>
+        <div class="item">
+          <div class="top">Research project, Inria SODA team <span class="when">May 2026 – now</span></div>
+          <div class="sub">LLMs for adversarial testing · Tutor: <a href="https://jill-jenn.net/">Jill-Jênn Vie</a></div>
+          <p>Pipelines that generate and validate adversarial tests with LLMs; Qwen models trained with LoRA fine-tuning and DAPO reinforcement learning.</p>
+        </div>
+        <div class="item">
+          <div class="top">Academic tutor, Institut Villebon – Georges Charpak <span class="when">2025 – 2026</span></div>
+          <div class="sub">Mathematics and science</div>
+          <p>Tutored undergraduates in the Université Paris-Saclay science bachelor's programme.</p>
+        </div>
+      </div>
+      <div>
+        <h3>Honors and awards</h3>
+        <div class="item">
+          <div class="top">6th, École Polytechnique international admissions <span class="when">2025</span></div>
+        </div>
+        <div class="item">
+          <div class="top">Fulgence Bienvenüe Scholarship <span class="when">2025</span></div>
+          <div class="sub">Fondation de l'École Polytechnique, for outstanding entrance exam results</div>
+        </div>
+        <div class="item">
+          <div class="top">Moroccan Government Merit Scholarship <span class="when">2025</span></div>
+        </div>
+        <div class="item">
+          <div class="top">1st in preparatory-class cohort, two years running <span class="when">2023 – 2025</span></div>
+        </div>
+        <div class="item">
+          <div class="top">1st nationally, Moroccan baccalaureate <span class="when">2023</span></div>
+          <div class="sub">Mathematics &amp; Physics track</div>
+        </div>
+
+        <h3>Skills</h3>
+        <dl class="skills">
+          <dt>Programming</dt><dd>Python, Java, SQL</dd>
+          <dt>ML</dt><dd>PyTorch, Hugging Face (Transformers, TRL), vLLM, scikit-learn, NumPy, pandas</dd>
+          <dt>Maths</dt><dd>Probability and statistics, optimization, stochastic processes</dd>
+          <dt>Tools</dt><dd>Git, Linux</dd>
+          <dt>Languages</dt><dd>Arabic and French (native), English (fluent)</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{padding:clamp(40px,6vw,72px) 0 40px}
+.foot h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:10px}
+.foot p{margin:0 0 6px;max-width:62ch}
+.foot .small{margin-top:36px;font-size:14px;color:var(--mute)}
+</style>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>The best way to reach me is by email: <a href="mailto:m.aminekhalilpro@gmail.com">m.aminekhalilpro@gmail.com</a></p>
+    <p>Also on <a href="https://www.linkedin.com/in/amine-khalil">LinkedIn</a> and <a href="https://github.com/amine-ml">GitHub</a>. Based in Palaiseau, France.</p>
+    <p class="small">© 2026 Mohamed Amine Khalil</p>
+  </div>
+</footer>
+
+<script>
+{
+  const runs=[
+    {name:'Base model',v:4.7},
+    {name:'+ SFT',v:9.1},
+    {name:'+ DAPO',v:13.4,best:true}
+  ];
+  const max=15;
+  document.getElementById('bars').innerHTML=runs.map(r=>
+    `<div class="row${r.best?' best':''}"><span class="name">${r.name}</span><span class="track"><span class="fill" style="display:block;width:${(r.v/max*100).toFixed(1)}%"></span></span><span class="val">${r.v.toFixed(1)}%</span></div>`
+  ).join('');
+}
+</script>
+</body>
+</html>
