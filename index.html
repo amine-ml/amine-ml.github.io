@@ -271,7 +271,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
 .cv h3{font-size:24px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .cv h3:not(:first-child){margin-top:36px}
 .item{margin-bottom:18px}
-.item .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.item .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;font-weight:600}
 .item .when{font-weight:400;color:var(--mute);font-size:14.5px;white-space:nowrap}
 .item .sub{color:var(--mute);font-size:15px}
 .item p{margin:4px 0 0;font-size:15.5px}
@@ -316,7 +316,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
         </div>
         <div class="item">
           <div class="top">Highest national score, admission to Moroccan preparatory classes <span class="when">2023</span></div>
-          <div class="sub">Ranked 1st in Morocco on the score that decides admission to the country's top preparatory classes, computed from baccalaureate and earlier high-school grades</div>
+          <div class="sub">Ranked 1st in Morocco on the score that decides admission to the country's top preparatory classes, computed mainly from baccalaureate grades</div>
         </div>
 
         <h3>Skills</h3>
