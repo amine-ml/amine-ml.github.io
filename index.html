@@ -116,7 +116,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
 <section class="sec" id="projects">
   <div class="wrap">
     <h2>Projects</h2>
-    <p class="lede">Two reinforcement-learning projects: training an LLM to find bugs with a judge as reward, and teaching a simulated drone to fly through wind.</p>
+    <p class="lede">Training an LLM to find bugs with a judge as reward, teaching a simulated drone to fly through wind, and building a GPT that writes Arabic poetry.</p>
 
     <article class="proj">
       <div>
@@ -177,6 +177,55 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
           <div class="frame"><img src="assets/ppo-vs-sb3.png" alt="Learning curves: my PPO and Stable-Baselines3 PPO reach the same episode return of about 1100 by 400k steps" width="795" height="555" loading="lazy"></div>
           <figcaption>Episode return over training: my from-scratch PPO against Stable-Baselines3, 3 seeds each.</figcaption>
         </figure>
+      </div>
+    </article>
+
+    <style>
+    .poem-img{border-radius:12px;overflow:hidden}
+    .trans{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;border-top:1px solid var(--line);padding-top:22px;margin-top:4px}
+    .trans h4{font-family:Spectral,Georgia,serif;font-weight:500;font-size:17px;margin:0 0 8px;line-height:1.3}
+    .trans h4 span{color:var(--mute);font-family:Inter,system-ui,sans-serif;font-size:13.5px;font-weight:400}
+    .trans p{font-size:14px;line-height:1.5;margin:0 0 9px}
+    .trans .note{grid-column:1/-1;font-size:13.5px;color:var(--mute);margin:0}
+    @media(max-width:760px){.trans{grid-template-columns:1fr}}
+    </style>
+    <article class="proj">
+      <div>
+        <h3>A GPT That Writes Arabic Poetry</h3>
+        <div class="meta">Personal project · December 2026</div>
+        <p>I followed Andrej Karpathy's "Let's build GPT" lecture, then kept going: I trained a transformer from scratch on 1.1 million verses of classical Arabic poetry, then fine-tuned it on Al-Mutanabbi (915–965), one of the greatest Arab poets.</p>
+        <ul>
+          <li><strong>It learned to rhyme on its own.</strong> Every verse of a classical Arabic poem ends on the same sound. Nobody told the model about this rule, yet 86% of the verses from the model I chose rhyme, close to the 88% of the real Al-Mutanabbi.</li>
+          <li><strong>One poet is not enough.</strong> Trained on his 5,336 verses alone, the model invented words and only 68% of its verses rhymed. Pretraining on other poets first almost removed the invented words and brought rhyme up to 89%.</li>
+          <li>I wrote a BPE tokenizer (8,000 tokens) and scaled the model from 11M to 91M parameters. The 91M word-piece model is the one whose poems keep a meaning across several verses.</li>
+          <li>None of the generated verses I checked is copied from the training texts.</li>
+        </ul>
+        <ul class="tags"><li>Transformers from scratch</li><li>PyTorch</li><li>BPE tokenizer</li><li>Pretraining and fine-tuning</li></ul>
+        <a href="https://github.com/amine-ml/Arabic-GPT">Code and results on GitHub →</a>
+      </div>
+      <div class="figs">
+        <figure>
+          <img class="poem-img" src="assets/arabic-poems.jpg" alt="Two poems written by the model, set in Arabic calligraphy in gold on dark green, with the rhyming endings highlighted" width="1000" height="945" loading="lazy">
+          <figcaption>Two poems written by the model. The rhyming endings are in gold: ـبه in the first poem, ـبا in the second.</figcaption>
+        </figure>
+      </div>
+      <div class="trans" lang="en">
+        <div>
+          <h4>First poem <span>· al-Ṭawīl meter</span></h4>
+          <p>Happy is the one who sought greatness through a hardship<br>that someone who avoids him had thrown his way.</p>
+          <p>I have seen you refuse the mistakes of fate,<br>and its lords listen to no one but you.</p>
+          <p>Poetry comes only from his hands, and so do gifts,<br>even when they are meant for you, and you fight them.</p>
+          <p>I have seen you in this world as many gifts,<br>and beyond it as every fortune that slips away from him.</p>
+          <p>Among all people there is only one man of his time,<br>and everything that reaches further troubled him.</p>
+        </div>
+        <div>
+          <h4>Second poem <span>· al-Basīṭ meter</span></h4>
+          <p>A curse on these nights! No one can wear them<br>until you see the blows to the head become a tangle.</p>
+          <p>In them the stars fall on their faces, frowning,<br>as if the clouds had parted from them and caught fire.</p>
+          <p>You could almost know them by the light of their gardens,<br>and whoever stays awake far from them is like a stranger.</p>
+          <p>As if the lightning, however much it poured all night,<br>or the winds, when they blew, were dancing with joy for them.</p>
+        </div>
+        <p class="note">My approximate translation. I smoothed a few phrases that don't hold together in Arabic, but kept the meaning of each verse.</p>
       </div>
     </article>
   </div>
